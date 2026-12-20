@@ -68,7 +68,7 @@ class LossScaleTest(parameterized.TestCase):
     min_loss_scale = jnp.asarray(0.5, jnp.float32)
     loss_scale = jmp.DynamicLossScale(
         scale, counter, period, factor, min_loss_scale)
-    self.assertEqual(jax.tree_util.tree_leaves(loss_scale), 
+    self.assertEqual(jax.tree_util.tree_leaves(loss_scale),
                      [scale, counter, min_loss_scale])
     self.assertEqual(jax.tree_util.tree_map(lambda x: x, loss_scale),
                      loss_scale)
